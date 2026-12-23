@@ -30,6 +30,22 @@ public class WizardTests
         }
     }
 
+    [TestCase(Choice.Higher)]
+    [TestCase(Choice.Lower)]
+    public void ItNeverAsksForANumberThatWasTurnedDown(Choice answer)
+    {
+        for (uint seed = 0; seed < 3000; seed++)
+        {
+            var turnedDown = new HashSet<int>();
+            for (var wizard = new Wizard(new Dice(seed)); !wizard.Beaten;)
+            {
+                Assert.That(turnedDown.Add(wizard.Guess), Is.True, $"it asked for {wizard.Guess} twice");
+                if (answer == Choice.Higher) wizard.Higher();
+                else wizard.Lower();
+            }
+        }
+    }
+
     [Test]
     public void ItCanGuessBothEndsOfTheRange()
     {
@@ -50,12 +66,12 @@ public class WizardTests
             if (wizard.Guess == number) yield break;
             if (number > wizard.Guess)
             {
-                low = wizard.Guess;
+                low = wizard.Guess + 1;
                 wizard.Higher();
             }
             else
             {
-                high = wizard.Guess;
+                high = wizard.Guess - 1;
                 wizard.Lower();
             }
         }
