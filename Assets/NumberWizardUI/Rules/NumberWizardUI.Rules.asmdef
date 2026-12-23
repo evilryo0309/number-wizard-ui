@@ -1,0 +1,6 @@
+{
+    "name": "NumberWizardUI.Rules",
+    "rootNamespace": "NumberWizardUI",
+    "references": ["Kit.Core"],
+    "noEngineReferences": true
+}
