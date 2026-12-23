@@ -48,7 +48,7 @@ namespace NumberWizardUI
             Lost = "GOT IT!",
             LostLine = "You were no match for my silicon brain!",
             TryAgain = "TRY AGAIN",
-            Won = "CONGRUDULATION!",
+            Won = "CONGRATULATIONS!",
             WonLine = "You have defeated me, but I will rise again.",
             Back = "BACK TO START",
         };
