@@ -18,7 +18,7 @@ namespace NumberWizardUI
         public int Guess { get; private set; }
         /// <summary>How many guesses it has after this one.</summary>
         public int GuessesLeft { get; private set; } = Guesses;
-        /// <summary>True when it has no guess left to make.</summary>
+        /// <summary>True when it has no guess left to make, or no number fits the answers.</summary>
         public bool Beaten { get; private set; }
 
         public Wizard(Dice dice)
@@ -29,19 +29,19 @@ namespace NumberWizardUI
 
         public void Lower()
         {
-            High = Guess;
+            High = Guess - 1;
             NextGuess();
         }
 
         public void Higher()
         {
-            Low = Guess;
+            Low = Guess + 1;
             NextGuess();
         }
 
         private void NextGuess()
         {
-            Beaten = GuessesLeft == 0;
+            Beaten = GuessesLeft == 0 || Low > High;
             if (Beaten) return;
             Guess = Low + dice.Pick(High + 1 - Low);
             GuessesLeft--;
