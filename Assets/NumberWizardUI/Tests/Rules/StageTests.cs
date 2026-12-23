@@ -32,7 +32,7 @@ public class StageTests
         Assert.That((stage.Step, stage.Line), Is.EqualTo((Step.Asking, "Guesses left after this one: 0")));
 
         Choose(stage, Choice.Higher);
-        Assert.That(stage.Step, Is.EqualTo(Step.Won));
+        Assert.That((stage.Step, stage.Title), Is.EqualTo((Step.Won, "CONGRATULATIONS!")));
 
         Choose(stage, Choice.Again);
         Assert.That((stage.Step, stage.Wizard.GuessesLeft), Is.EqualTo((Step.Title, 3)));
