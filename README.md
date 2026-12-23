@@ -2,6 +2,8 @@
 
 > A 2018 Unity practice game, remade in 2026 as a small browser game: beat a computer that has four guesses to find your number.
 
+**[在瀏覽器裡玩](https://evilryo0309.github.io/demos/number-wizard-ui/)** · [Play in English](https://evilryo0309.github.io/demos/number-wizard-ui/?lang=en) · [作品頁 Work page](https://evilryo0309.github.io/work/first-steps-in-unity/) · [自己跑 Run it yourself](#自己跑)
+
 2018 年上 Unity 課時做的第二個練習，2026 年重做成瀏覽器小遊戲。玩法一樣：你在心裡想一個 1 到 1000 的數字，電腦從剩下的範圍裡隨便挑一個來猜，猜四次還沒猜中，就是你贏。
 
 ![電腦猜四次，沒猜中就是玩家贏](docs/play.gif)
