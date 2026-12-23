@@ -6,15 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Start.unity
-    guid: c576dd031cf10f342a2215193d725600
-  - enabled: 1
-    path: Assets/Scenes/Game.unity
-    guid: 191ab56db6961e64e9efca7e3cd7a64c
-  - enabled: 1
-    path: Assets/Scenes/Lose.unity
-    guid: fc3fe016094e7bb4384864f969d5aae8
-  - enabled: 1
-    path: Assets/Scenes/Win.unity
-    guid: 615f6c479a93afb44aaa464fe89ba167
+    path: Assets/NumberWizardUI/NumberWizardUI.unity
+    guid: 032d7b17ae80005b4fb9a313c043058b
   m_configObjects: {}
