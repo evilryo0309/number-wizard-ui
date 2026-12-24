@@ -1,5 +1,6 @@
 // Plays the web build in headless Chrome, by touch on a 390 px phone or with --keys on a computer. It loses the first
-// game by saying yes to the third guess, and then beats the computer with the number 731.
+// game by saying yes to the third guess, and then beats the computer with the number 731. It turns
+// the phone during the second guess.
 //
 //   node tools/play.mjs <buildDir> [--keys] [--lang en] [--size 390x844] [--calm] [--pictures <dir>] [--record <dir>]
 import { run } from './player.mjs';
@@ -18,6 +19,7 @@ await run(async (game) => {
       const { left } = now;
       await sleep(900);
       await game.picture(`guess-${4 - left}`);
+      if (left === 2) await game.turn();
       await choose(NUMBER > now.guess ? 'Higher' : 'Lower');
       now = await game.until('the next guess', ({ step, left: after }) => step !== 'Asking' || after < left);
     }
