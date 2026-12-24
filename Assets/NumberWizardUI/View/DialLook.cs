@@ -81,7 +81,7 @@ namespace NumberWizardUI
                         for (var i = 0; i < Words.Name.Count; i++) pen.Name(Words.Name[i], x, y - 8f + i * 46f, 50f);
                     else pen.Name(string.Join(" ", Words.Name), x, y, low ? 36f : 56f);
                     // The low field has no room above the dial, but the title leaves the row of the guesses empty.
-                    pen.Body(words.Subtitle, x, layout.Field.Tall ? y + 66f : low ? layout.Guesses + 4f : y + 30f, 15f, widest, DialInk.Then);
+                    pen.Body(words.Subtitle, x, layout.Field.Tall ? y + 66f : low ? layout.Guesses + 6f : y + 30f, 15f, widest, DialInk.Then);
                     pen.Body(stage.Line, x, layout.Line, 16f, widest, DialInk.Light);
                     return;
                 case Step.Asking:

@@ -63,7 +63,7 @@ namespace NumberWizardUI
                 Guesses = Main.Top - 18f;
                 var room = Guesses - 6f - Rim - Band;
                 Digits = Rim + Band + room / 2f;
-                Cap = Math.Min(64f, room * 0.66f);
+                Cap = Math.Min(64f, room * 0.62f);
             }
             else
             {
