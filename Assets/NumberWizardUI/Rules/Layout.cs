@@ -9,7 +9,7 @@ namespace NumberWizardUI
         /// <summary>Width of the band of numbers along the rim.</summary>
         public const float Band = 34f;
 
-        private const float ButtonHeight = 68f, Gap = 14f, Margin = 24f;
+        private const float ButtonHeight = 68f, LowButtonHeight = 52f, Gap = 14f, Margin = 24f;
         /// <summary>Share of the rim on screen that holds the numbers.</summary>
         private const float Used = 0.88f;
 
@@ -36,7 +36,7 @@ namespace NumberWizardUI
                 Radius = field.Width * 1.45f;
                 Rim = field.Height * 0.37f;
                 Headline = 104f;
-                Line = 226f;
+                Line = 208f;
                 var bottom = field.Height - 44f;
                 Keys = bottom + 30f;
                 var row = bottom - ButtonHeight * 1.5f - Gap;
@@ -47,6 +47,23 @@ namespace NumberWizardUI
                 Cap = 76f;
                 Digits = Rim + Band + (Left.Top - Rim - Band) * 0.42f;
                 Guesses = Digits + 84f;
+            }
+            else if (field.Low)
+            {
+                var row = field.Height - 56f;
+                var width = Math.Min(216f, (field.Width - (Margin + Gap) * 2f) / 3f);
+                Radius = 1250f;
+                Rim = field.Height * 0.35f;
+                Headline = field.Height * 0.16f;
+                Line = Headline + 27f;
+                Keys = field.Height - 10f;
+                Main = new Zone(Middle, row, width, LowButtonHeight);
+                Left = new Zone(Middle - width - Gap, row, width, LowButtonHeight);
+                Right = new Zone(Middle + width + Gap, row, width, LowButtonHeight);
+                Guesses = Main.Top - 18f;
+                var room = Guesses - 6f - Rim - Band;
+                Digits = Rim + Band + room / 2f;
+                Cap = Math.Min(64f, room * 0.62f);
             }
             else
             {

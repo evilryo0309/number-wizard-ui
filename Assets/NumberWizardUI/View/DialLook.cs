@@ -73,24 +73,26 @@ namespace NumberWizardUI
             var (words, layout) = (stage.Words, stage.Layout);
             float x = layout.Middle, y = layout.Headline, widest = layout.Field.Width - 48f;
             var quiet = DialInk.Light.Fade(0.8f);
+            var low = layout.Field.Low;
             switch (stage.Step)
             {
                 case Step.Title:
                     if (layout.Field.Tall)
                         for (var i = 0; i < Words.Name.Count; i++) pen.Name(Words.Name[i], x, y - 8f + i * 46f, 50f);
-                    else pen.Name(string.Join(" ", Words.Name), x, y, 56f);
-                    pen.Body(words.Subtitle, x, layout.Field.Tall ? y + 66f : y + 30f, 15f, widest, DialInk.Then);
+                    else pen.Name(string.Join(" ", Words.Name), x, y, low ? 36f : 56f);
+                    // The low field has no room above the dial, but the title leaves the row of the guesses empty.
+                    pen.Body(words.Subtitle, x, layout.Field.Tall ? y + 66f : low ? layout.Guesses + 6f : y + 30f, 15f, widest, DialInk.Then);
                     pen.Body(stage.Line, x, layout.Line, 16f, widest, DialInk.Light);
                     return;
                 case Step.Asking:
-                    pen.Title(words.Question, x, y, 40f, widest, stage.Age, DialInk.Light);
-                    pen.Body(stage.Line, x, y + 36f, 16f, widest, DialInk.Then);
+                    pen.Title(words.Question, x, y, low ? 34f : 40f, widest, stage.Age, DialInk.Light);
+                    pen.Body(stage.Line, x, low ? layout.Line : y + 36f, 16f, widest, DialInk.Then);
                     if (!stage.Touch) pen.Body(words.Keys, x, layout.Keys, 15f, widest, quiet);
                     return;
                 default:
                     var won = stage.Step == Step.Won;
-                    pen.Title(stage.Title, x, y, 52f, widest, stage.Age - (won ? 0.35f : 0f), won ? DialInk.Now : DialInk.Then);
-                    if (stage.Age > 0.8f) pen.Body(stage.Line, x, y + 40f, 16f, widest, quiet);
+                    pen.Title(stage.Title, x, y, low ? 38f : 52f, widest, stage.Age - (won ? 0.35f : 0f), won ? DialInk.Now : DialInk.Then);
+                    if (stage.Age > 0.8f) pen.Body(stage.Line, x, low ? layout.Line : y + 40f, 16f, widest, quiet);
                     return;
             }
         }
